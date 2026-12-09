@@ -24,7 +24,7 @@ export class TicketingStack extends cdk.Stack {
       removalPolicy: cdk.RemovalPolicy.DESTROY,
       tableName: "Events",
     });
-
+ 
     const ordersTable = new dynamodb.Table(this, "OrdersTable", {
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
       partitionKey: { name: "orderId", type: dynamodb.AttributeType.NUMBER },
@@ -107,6 +107,11 @@ export class TicketingStack extends cdk.Stack {
 
     ticketingTopic.addSubscription(
       new subs.LambdaSubscription(lambdaA, {
+        filterPolicy: {
+           event_type: sns.SubscriptionFilter.stringFilter({
+           allowlist: ["Concert", "Comedy", "Sport"],
+           }),
+        },
       })
     );
 
