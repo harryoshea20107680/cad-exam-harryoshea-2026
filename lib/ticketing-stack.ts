@@ -167,10 +167,10 @@ export class TicketingStack extends cdk.Stack {
 
     // Permissions
 
-    eventsTable.grantReadWriteData(lambdaA, lambdaD);
+    eventsTable.grantReadWriteData(lambdaA);
+    eventsTable.grantWriteData(lambdaD);
 
     ordersTable.grantWriteData(lambdaC);
-
 
     // Output
 
